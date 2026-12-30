@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import Editor from '@monaco-editor/react';
 import { useParams } from 'react-router';
 import axiosClient from "../utils/axiosClient";
-
+import ChatAI from '../components/ChatAI';
 const langMap = {
   javascript: 'javascript',
   python: 'python'
@@ -135,6 +135,7 @@ const ProblemPage = () => {
           <button className={`tab ${activeLeftTab === 'editorial' ? 'tab-active' : ''}`} onClick={() => setActiveLeftTab('editorial')}>Editorial</button>
           <button className={`tab ${activeLeftTab === 'solutions' ? 'tab-active' : ''}`} onClick={() => setActiveLeftTab('solutions')}>Solutions</button>
           <button className={`tab ${activeLeftTab === 'submissions' ? 'tab-active' : ''}`} onClick={() => setActiveLeftTab('submissions')}>Submissions</button>
+          <button className={`tab ${activeLeftTab === 'ChatAI' ? 'tab-active' : ''}`} onClick={() => setActiveLeftTab('ChatAI')}>ChatAI</button>
         </div>
 
         <div className="flex-1 overflow-y-auto p-6">
@@ -179,6 +180,11 @@ const ProblemPage = () => {
                       {s.completeCode}
                     </pre>
                   ))}
+                </div>
+              )}
+              {activeLeftTab === 'ChatAI' && (
+                <div className="whitespace-pre-wrap text-sm">
+                  <ChatAI></ChatAI>
                 </div>
               )}
             </>

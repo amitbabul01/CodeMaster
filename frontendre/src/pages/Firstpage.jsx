@@ -93,8 +93,11 @@ function Firstpage(){
       {/* MODERN INFO SECTION */}
       <section className="px-6 md:px-20 py-20 flex flex-col md:flex-row gap-14 items-center">
 
+        
+
         <img
-          src="https://cdni.iconscout.com/illustration/premium/thumb/web-development-3455042-2918528.png"
+          src="https://web.dev/static/images/home-blue_1440.png"
+          alt="Modern developer workspace"
           className="w-full md:w-1/2 rounded-2xl shadow-[0_0_50px_rgba(255,0,0,0.12)]"
         />
 

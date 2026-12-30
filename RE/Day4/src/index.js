@@ -9,7 +9,6 @@ const redisClient = require('./config/redis');
 const problemRouter = require('./routes/problemCreator')
 const submitRouter = require('./routes/submit');
 const cors = require('cors');
-
 app.use(cors({
     origin: process.env.CLIENT_URL,
     credentials: true,

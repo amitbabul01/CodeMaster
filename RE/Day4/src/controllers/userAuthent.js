@@ -105,7 +105,12 @@ const logout = async(req,res)=>{
             await redisClient.expireAt(`token:${token}`,payload.exp)
         
                 
-            res.cookie("token",null,{expires: new Date(Date.now())});
+            res.cookie("token", "", {
+                httpOnly: true,
+                secure: true,
+                sameSite: "none",
+                expires: new Date(0),
+            });
             res.send("Logged Out Sussesfully");
         
     }
@@ -129,7 +134,12 @@ const adminRegister=async(req,res)=>{
 
     //generate jwt token
     const token = jwt.sign({_id:user._id,emailId:emailId,role:user.role},process.env.JWT_KEY,{expiresIn: 60*60});
-    res.cookie('token',token,{maxAge:60*60*1000 });
+    res.cookie("token", token, {
+        httpOnly: true,
+        secure: true,
+        sameSite: "none",
+        maxAge: 60 * 60 * 1000,
+    });
     res.status(201).send("User registered succesfully");
 
     }
@@ -139,7 +149,7 @@ const adminRegister=async(req,res)=>{
 
 
 }
-
+  
 const deleteProfile = async(req,res)=>{
     try{
         const userId = req.result._id;
